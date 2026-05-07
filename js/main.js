@@ -146,6 +146,39 @@
     });
   }
 
+  /* ---------- video lightbox ---------- */
+  const vbox = document.querySelector('.video-lightbox');
+  if (vbox) {
+    const frame = vbox.querySelector('.video-frame');
+    const vbName = vbox.querySelector('.video-caption .name');
+    const vbClose = vbox.querySelector('.video-lightbox-close');
+
+    const openVideo = (id, title) => {
+      frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${title}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+      vbName.textContent = title;
+      vbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    };
+    const closeVideo = () => {
+      vbox.classList.remove('open');
+      frame.innerHTML = '';
+      document.body.style.overflow = '';
+    };
+
+    document.querySelectorAll('.video-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const id = card.dataset.yt;
+        const title = card.dataset.title || '';
+        if (id) openVideo(id, title);
+      });
+    });
+    vbClose && vbClose.addEventListener('click', closeVideo);
+    vbox.addEventListener('click', e => { if (e.target === vbox) closeVideo(); });
+    document.addEventListener('keydown', e => {
+      if (vbox.classList.contains('open') && e.key === 'Escape') closeVideo();
+    });
+  }
+
   /* ---------- year ---------- */
   const yr = document.querySelector('[data-year]');
   if (yr) yr.textContent = new Date().getFullYear();
